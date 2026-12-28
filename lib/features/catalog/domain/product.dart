@@ -65,21 +65,21 @@ class Product {
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-  
+
     return other is Product &&
-      other.id == id &&
-      other.name == name &&
-      other.subtitle == subtitle &&
-      other.price == price &&
-      other.imageUrl == imageUrl;
+        other.id == id &&
+        other.name == name &&
+        other.subtitle == subtitle &&
+        other.price == price &&
+        other.imageUrl == imageUrl;
   }
 
   @override
   int get hashCode {
     return id.hashCode ^
-      name.hashCode ^
-      subtitle.hashCode ^
-      price.hashCode ^
-      imageUrl.hashCode;
+        name.hashCode ^
+        subtitle.hashCode ^
+        price.hashCode ^
+        imageUrl.hashCode;
   }
 }
