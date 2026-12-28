@@ -1,35 +1,36 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mok_pos/core/l10n/locale_keys.g.dart';
+import 'package:mok_pos/features/catalog/domain/product.dart';
+import 'package:mok_pos/features/catalog/presentation/widgets/product_card.dart';
 
 class HomeAfterLoginScreen extends StatelessWidget {
   const HomeAfterLoginScreen({super.key});
 
   static const Color _primaryBlue = Color(0xFF1565D8);
   static const Color _darkSlate = Color(0xFF2B3544);
-  static const Color _mutedGray = Color(0xFF9AA1AC);
   static const Color _borderGray = Color(0xFFE5E7EB);
 
-  static const List<_ProductUiModel> _products = [
-    _ProductUiModel(
+  static const List<Product> _products = [
+    Product(
       title: 'Salad Tuna',
       subtitle: '(Must choose level)',
       price: '\$10.99',
       imageUrl: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80',
     ),
-    _ProductUiModel(
+    Product(
       title: 'Salad Egg',
       subtitle: null,
       price: '\$7.99',
       imageUrl: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80',
     ),
-    _ProductUiModel(
+    Product(
       title: 'Wagyu Sate',
       subtitle: null,
       price: '\$27.99',
       imageUrl: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=600&q=80',
     ),
-    _ProductUiModel(
+    Product(
       title: 'Wagyu Black Paper',
       subtitle: '(Must choose level)',
       price: '\$20.99',
@@ -136,10 +137,14 @@ class HomeAfterLoginScreen extends StatelessWidget {
                             crossAxisCount: 2,
                             crossAxisSpacing: 18,
                             mainAxisSpacing: 22,
-                            childAspectRatio: 0.72,
+                            mainAxisExtent: 254,
+                            // childAspectRatio: 0.72,
                           ),
                       itemBuilder: (context, index) {
-                        return _ProductCard(item: _products[index]);
+                        return ProductCard(
+                          item: _products[index],
+                          onAdd: () {},
+                        );
                       },
                     ),
                     const SizedBox(height: 28),
@@ -244,128 +249,6 @@ class HomeAfterLoginScreen extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _ProductUiModel {
-  const _ProductUiModel({
-    required this.title,
-    required this.subtitle,
-    required this.price,
-    required this.imageUrl,
-  });
-
-  final String title;
-  final String? subtitle;
-  final String price;
-  final String imageUrl;
-}
-
-class _ProductCard extends StatelessWidget {
-  const _ProductCard({required this.item});
-
-  final _ProductUiModel item;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x12000000),
-            blurRadius: 14,
-            offset: Offset(0, 6),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(22),
-            child: AspectRatio(
-              aspectRatio: 1.28,
-              child: Image.network(
-                item.imageUrl,
-                fit: BoxFit.cover,
-                errorBuilder: (_, _, _) => Container(
-                  color: const Color(0xFFE5E7EB),
-                  alignment: Alignment.center,
-                  child: const Icon(
-                    Icons.restaurant,
-                    color: HomeAfterLoginScreen._mutedGray,
-                    size: 32,
-                  ),
-                ),
-              ),
-            ),
-          ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    item.title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: HomeAfterLoginScreen._darkSlate,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  if (item.subtitle != null) ...[
-                    const SizedBox(height: 2),
-                    Text(
-                      item.subtitle!,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: HomeAfterLoginScreen._mutedGray,
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
-                  ],
-                  const Spacer(),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Text(
-                        item.price,
-                        style: const TextStyle(
-                          color: HomeAfterLoginScreen._primaryBlue,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const Spacer(),
-                      Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          color: HomeAfterLoginScreen._primaryBlue,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: const Icon(
-                          Icons.add,
-                          color: Colors.white,
-                          size: 24,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }
