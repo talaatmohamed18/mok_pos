@@ -1,36 +1,43 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mok_pos/core/l10n/locale_keys.g.dart';
 import 'package:mok_pos/core/theme/app_theme.dart';
 import 'package:mok_pos/features/catalog/domain/product.dart';
 import 'package:mok_pos/features/catalog/presentation/widgets/product_card.dart';
 
+import '../features/cart/presentation/cubit/cart_cubit.dart';
+
 class HomeAfterLoginScreen extends StatelessWidget {
   const HomeAfterLoginScreen({super.key});
 
   static const List<Product> _products = [
     Product(
+      id: '1',
       title: 'Salad Tuna',
       subtitle: '(Must choose level)',
-      price: '\$10.99',
+      price: 10,
       imageUrl: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80',
     ),
     Product(
+      id: '2',
       title: 'Salad Egg',
       subtitle: null,
-      price: '\$7.99',
+      price: 7,
       imageUrl: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80',
     ),
     Product(
+      id: '3',
       title: 'Wagyu Sate',
       subtitle: null,
-      price: '\$27.99',
+      price: 27,
       imageUrl: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=600&q=80',
     ),
     Product(
+      id: '4',
       title: 'Wagyu Black Paper',
       subtitle: '(Must choose level)',
-      price: '\$20.99',
+      price: 20,
       imageUrl: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80',
     ),
   ];
@@ -144,54 +151,65 @@ class HomeAfterLoginScreen extends StatelessWidget {
                       itemBuilder: (context, index) {
                         return ProductCard(
                           item: _products[index],
-                          onAdd: () {},
+                          onAdd: () =>
+                              context.read<CartCubit>().add(_products[index]),
                         );
                       },
                     ),
                     const SizedBox(height: 28),
 
                     // Cart Summary Bar
-                    Container(
-                      height: 62,
-                      width: double.infinity,
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      decoration: BoxDecoration(
-                        color: AppTheme.primaryColor,
-                        borderRadius: BorderRadius.circular(14),
-                        boxShadow: const [
-                          BoxShadow(
-                            color: AppTheme.hintColor,
-                            blurRadius: 12,
-                            offset: Offset(0, 6),
-                          ),
-                        ],
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.shopping_cart_outlined,
-                            color: Colors.white,
-                            size: 24,
-                          ),
-                          SizedBox(width: 14),
-                          Text(
-                            '8 ${LocaleKeys.items.tr()}',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 17,
-                              fontWeight: FontWeight.w500,
+                    BlocBuilder<CartCubit, CartState>(
+                      builder: (context, state) => Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: InkWell(
+                          onTap: state.count == 0 ? null : () {},
+                          child: Container(
+                            height: 62,
+                            width: double.infinity,
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            decoration: BoxDecoration(
+                              color: state.count == 0
+                                  ? AppTheme.mutedGray
+                                  : AppTheme.primaryColor,
+                              borderRadius: BorderRadius.circular(14),
+                              boxShadow: const [
+                                BoxShadow(
+                                  color: AppTheme.hintColor,
+                                  blurRadius: 12,
+                                  offset: Offset(0, 6),
+                                ),
+                              ],
+                            ),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.shopping_cart_outlined,
+                                  color: Colors.white,
+                                  size: 24,
+                                ),
+                                SizedBox(width: 14),
+                                Text(
+                                  '${state.count} ${LocaleKeys.items.tr()}',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                                Spacer(),
+                                Text(
+                                  '${LocaleKeys.total.tr()}: ${state.total} ${LocaleKeys.egp.tr()}',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                          Spacer(),
-                          Text(
-                            '${LocaleKeys.total.tr()}: \$89.00',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 17,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
                     ),
                   ],

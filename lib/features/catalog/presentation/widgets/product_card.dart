@@ -78,7 +78,7 @@ class ProductCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Text(
-                        item.price,
+                        "${item.price} EGP",
                         style: TextStyle(
                           color: AppTheme.primaryColor,
                           fontSize: 18,

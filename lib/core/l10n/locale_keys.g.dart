@@ -30,4 +30,5 @@ abstract class LocaleKeys {
   static const all_product = 'all_product';
   static const items = 'items';
   static const total = 'total';
+  static const egp = 'egp';
 }
