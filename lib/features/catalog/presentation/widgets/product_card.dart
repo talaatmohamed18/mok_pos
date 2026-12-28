@@ -3,10 +3,16 @@ import 'package:mok_pos/core/theme/app_theme.dart';
 import 'package:mok_pos/features/catalog/domain/product.dart';
 
 class ProductCard extends StatelessWidget {
-  const ProductCard({super.key, required this.item, required this.onAdd});
+  const ProductCard({
+    super.key,
+    required this.item,
+    required this.onAdd,
+    required this.onDecrease,
+  });
 
   final Product item;
   final VoidCallback onAdd;
+  final VoidCallback onDecrease;
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +57,7 @@ class ProductCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    item.title,
+                    item.name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -97,6 +103,23 @@ class ProductCard extends StatelessWidget {
                           ),
                           child: const Icon(
                             Icons.add,
+                            color: Colors.white,
+                            size: 24,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 3),
+                      InkWell(
+                        onTap: onDecrease,
+                        child: Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            color: AppTheme.primaryColor,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: const Icon(
+                            Icons.remove,
                             color: Colors.white,
                             size: 24,
                           ),

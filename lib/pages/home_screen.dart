@@ -7,6 +7,7 @@ import 'package:mok_pos/features/catalog/domain/product.dart';
 import 'package:mok_pos/features/catalog/presentation/widgets/product_card.dart';
 
 import '../features/cart/presentation/cubit/cart_cubit.dart';
+import '../features/cart/presentation/cubit/widgets/cart_sheet.dart';
 
 class HomeAfterLoginScreen extends StatelessWidget {
   const HomeAfterLoginScreen({super.key});
@@ -14,28 +15,28 @@ class HomeAfterLoginScreen extends StatelessWidget {
   static const List<Product> _products = [
     Product(
       id: '1',
-      title: 'Salad Tuna',
+      name: 'Salad Tuna',
       subtitle: '(Must choose level)',
       price: 10,
       imageUrl: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80',
     ),
     Product(
       id: '2',
-      title: 'Salad Egg',
+      name: 'Salad Egg',
       subtitle: null,
       price: 7,
       imageUrl: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80',
     ),
     Product(
       id: '3',
-      title: 'Wagyu Sate',
+      name: 'Wagyu Sate',
       subtitle: null,
       price: 27,
       imageUrl: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=600&q=80',
     ),
     Product(
       id: '4',
-      title: 'Wagyu Black Paper',
+      name: 'Wagyu Black Paper',
       subtitle: '(Must choose level)',
       price: 20,
       imageUrl: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80',
@@ -133,7 +134,7 @@ class HomeAfterLoginScreen extends StatelessWidget {
             // Product Grid + Cart Summary Banner
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(18, 22, 18, 18),
+                padding: const EdgeInsets.fromLTRB(10, 22, 10, 18),
                 child: Column(
                   children: [
                     GridView.builder(
@@ -153,6 +154,9 @@ class HomeAfterLoginScreen extends StatelessWidget {
                           item: _products[index],
                           onAdd: () =>
                               context.read<CartCubit>().add(_products[index]),
+                          onDecrease: () => context.read<CartCubit>().decrease(
+                            _products[index],
+                          ),
                         );
                       },
                     ),
@@ -163,7 +167,12 @@ class HomeAfterLoginScreen extends StatelessWidget {
                       builder: (context, state) => Padding(
                         padding: const EdgeInsets.all(12),
                         child: InkWell(
-                          onTap: state.count == 0 ? null : () {},
+                          onTap: state.count == 0
+                              ? null
+                              : () => showModalBottomSheet<void>(
+                                  context: context,
+                                  builder: (_) => const CartSheet(),
+                                ),
                           child: Container(
                             height: 62,
                             width: double.infinity,

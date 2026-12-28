@@ -9,13 +9,29 @@ class CartCubit extends Cubit<CartState> {
 
   void add(Product product) {
     final items = [...state.items];
-
     final index = items.indexWhere((i) => i.product.id == product.id);
-
     if (index == -1) {
       items.add(CartItem(product, 1));
     } else {
       items[index] = CartItem(product, items[index].quantity + 1);
+    }
+
+    emit(CartState(items));
+  }
+
+  void decrease(Product product) {
+    final index = state.items.indexWhere(
+      (item) => item.product.id == product.id,
+    );
+
+    if (index == -1) return;
+
+    final items = [...state.items];
+    final quantity = items[index].quantity;
+    if (quantity == 1) {
+      items.removeAt(index);
+    } else {
+      items[index] = CartItem(product, quantity - 1);
     }
 
     emit(CartState(items));
