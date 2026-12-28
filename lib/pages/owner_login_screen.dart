@@ -190,7 +190,7 @@ class OwnerLoginScreen extends StatelessWidget {
       height: 59,
       alignment: Alignment.centerLeft,
       decoration: BoxDecoration(
-        color: AppTheme.fieldColor,
+        color: AppTheme.borderGray,
         borderRadius: BorderRadius.circular(18),
       ),
       child: TextFormField(
@@ -218,7 +218,7 @@ class OwnerLoginScreen extends StatelessWidget {
       height: 39,
       padding: const EdgeInsets.symmetric(horizontal: 13),
       decoration: BoxDecoration(
-        color: isSelected ? AppTheme.primaryColor : AppTheme.fieldColor,
+        color: isSelected ? AppTheme.primaryColor : AppTheme.borderGray,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(

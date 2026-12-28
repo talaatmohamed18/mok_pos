@@ -5,11 +5,12 @@ abstract final class AppTheme {
   static const Color scaffoldBackgroundColor = Color(0xFFFFFFFF);
   static const Color appBarBackgroundColor = Color(0xFFFFFFFF);
 
-  static const Color headingSlate = Color(0xFF2B354D);
+  static const Color darkSlate = Color(0xFF2B354D);
   static const Color bodySlate = Color(0xFF3E4657);
   static const Color textColor = Color(0xFF252F55);
-  static const Color fieldColor = Color(0xFFF1F1F1);
+  static const Color borderGray = Color(0xFFF1F1F1);
   static const Color hintColor = Color(0xFF8E9299);
+  static const Color mutedGray = Color(0xFF9AA1AC);
 
   static ThemeData get light => ThemeData(
     fontFamily: 'Rubik',

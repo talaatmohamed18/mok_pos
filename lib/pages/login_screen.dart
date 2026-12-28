@@ -56,7 +56,7 @@ class LoginRoleScreen extends StatelessWidget {
               Text(
                 LocaleKeys.welcome_to_mokpos.tr(),
                 style: TextStyle(
-                  color: AppTheme.headingSlate,
+                  color: AppTheme.darkSlate,
                   fontSize: 27,
                   fontWeight: FontWeight.w700,
                   height: 1.2,

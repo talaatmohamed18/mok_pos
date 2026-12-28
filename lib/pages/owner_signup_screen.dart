@@ -153,7 +153,7 @@ class _RoundedField extends StatelessWidget {
         keyboardType: keyboardType,
         decoration: InputDecoration(
           filled: true,
-          fillColor: AppTheme.fieldColor,
+          fillColor: AppTheme.borderGray,
           hintText: hintText,
           hintStyle: const TextStyle(
             color: AppTheme.hintColor,

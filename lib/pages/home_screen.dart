@@ -1,15 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mok_pos/core/l10n/locale_keys.g.dart';
+import 'package:mok_pos/core/theme/app_theme.dart';
 import 'package:mok_pos/features/catalog/domain/product.dart';
 import 'package:mok_pos/features/catalog/presentation/widgets/product_card.dart';
 
 class HomeAfterLoginScreen extends StatelessWidget {
   const HomeAfterLoginScreen({super.key});
-
-  static const Color _primaryBlue = Color(0xFF1565D8);
-  static const Color _darkSlate = Color(0xFF2B3544);
-  static const Color _borderGray = Color(0xFFE5E7EB);
 
   static const List<Product> _products = [
     Product(
@@ -47,13 +44,17 @@ class HomeAfterLoginScreen extends StatelessWidget {
           children: [
             // Top App Bar
             Container(
-              color: Colors.white,
+              color: AppTheme.appBarBackgroundColor,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               child: Row(
                 children: [
                   IconButton(
                     onPressed: () {},
-                    icon: const Icon(Icons.menu, color: _primaryBlue, size: 28),
+                    icon: const Icon(
+                      Icons.menu,
+                      color: AppTheme.primaryColor,
+                      size: 28,
+                    ),
                     padding: EdgeInsets.zero,
                     constraints: const BoxConstraints(),
                   ),
@@ -62,7 +63,7 @@ class HomeAfterLoginScreen extends StatelessWidget {
                       LocaleKeys.cashier.tr(),
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        color: _primaryBlue,
+                        color: AppTheme.primaryColor,
                         fontSize: 23,
                         fontWeight: FontWeight.w600,
                       ),
@@ -79,8 +80,8 @@ class HomeAfterLoginScreen extends StatelessWidget {
               decoration: const BoxDecoration(
                 color: Colors.white,
                 border: Border(
-                  top: BorderSide(color: _borderGray),
-                  bottom: BorderSide(color: _borderGray),
+                  top: BorderSide(color: AppTheme.borderGray),
+                  bottom: BorderSide(color: AppTheme.borderGray),
                 ),
               ),
               child: Row(
@@ -94,7 +95,7 @@ class HomeAfterLoginScreen extends StatelessWidget {
                           Text(
                             LocaleKeys.all_product.tr(),
                             style: TextStyle(
-                              color: _darkSlate,
+                              color: AppTheme.darkSlate,
                               fontSize: 16,
                               fontWeight: FontWeight.w500,
                             ),
@@ -102,7 +103,7 @@ class HomeAfterLoginScreen extends StatelessWidget {
                           SizedBox(width: 8),
                           Icon(
                             Icons.keyboard_arrow_down,
-                            color: _darkSlate,
+                            color: AppTheme.darkSlate,
                             size: 20,
                           ),
                         ],
@@ -155,11 +156,11 @@ class HomeAfterLoginScreen extends StatelessWidget {
                       width: double.infinity,
                       padding: const EdgeInsets.symmetric(horizontal: 20),
                       decoration: BoxDecoration(
-                        color: _primaryBlue,
+                        color: AppTheme.primaryColor,
                         borderRadius: BorderRadius.circular(14),
                         boxShadow: const [
                           BoxShadow(
-                            color: Color(0x261565D8),
+                            color: AppTheme.hintColor,
                             blurRadius: 12,
                             offset: Offset(0, 6),
                           ),
@@ -214,7 +215,7 @@ class HomeAfterLoginScreen extends StatelessWidget {
               child: SafeArea(
                 top: false,
                 child: SizedBox(
-                  height: 78,
+                  height: 66,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
@@ -222,7 +223,7 @@ class HomeAfterLoginScreen extends StatelessWidget {
                         onPressed: () {},
                         icon: const Icon(
                           Icons.grid_view_rounded,
-                          color: _primaryBlue,
+                          color: AppTheme.primaryColor,
                           size: 32,
                         ),
                       ),
@@ -230,7 +231,7 @@ class HomeAfterLoginScreen extends StatelessWidget {
                         onPressed: () {},
                         icon: const Icon(
                           Icons.auto_awesome,
-                          color: Color(0xFFC4C8D0),
+                          color: AppTheme.hintColor,
                           size: 32,
                         ),
                       ),
@@ -238,7 +239,7 @@ class HomeAfterLoginScreen extends StatelessWidget {
                         onPressed: () {},
                         icon: const Icon(
                           Icons.edit_note_rounded,
-                          color: Color(0xFFC4C8D0),
+                          color: AppTheme.hintColor,
                           size: 34,
                         ),
                       ),
@@ -267,7 +268,7 @@ class _ToolbarIconButton extends StatelessWidget {
       height: double.infinity,
       child: InkWell(
         onTap: onTap,
-        child: Icon(icon, color: HomeAfterLoginScreen._darkSlate, size: 24),
+        child: Icon(icon, color: AppTheme.darkSlate, size: 24),
       ),
     );
   }
@@ -281,7 +282,7 @@ class _ToolbarDivider extends StatelessWidget {
     return const VerticalDivider(
       width: 1,
       thickness: 1,
-      color: HomeAfterLoginScreen._borderGray,
+      color: AppTheme.borderGray,
     );
   }
 }

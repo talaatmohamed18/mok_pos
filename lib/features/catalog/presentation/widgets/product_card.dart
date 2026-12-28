@@ -10,8 +10,6 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const Color mutedGray = Color(0xFF9AA1AC);
-
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
@@ -39,7 +37,7 @@ class ProductCard extends StatelessWidget {
                   alignment: Alignment.center,
                   child: const Icon(
                     Icons.restaurant,
-                    color: mutedGray,
+                    color: AppTheme.mutedGray,
                     size: 32,
                   ),
                 ),
@@ -69,7 +67,7 @@ class ProductCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: mutedGray,
+                        color: AppTheme.mutedGray,
                         fontSize: 12.5,
                         fontWeight: FontWeight.w400,
                       ),

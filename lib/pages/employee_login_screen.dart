@@ -105,7 +105,7 @@ class EmployeeLoginScreen extends StatelessWidget {
       width: double.infinity,
       alignment: Alignment.centerLeft,
       decoration: BoxDecoration(
-        color: AppTheme.fieldColor,
+        color: AppTheme.borderGray,
         borderRadius: BorderRadius.circular(18),
       ),
       child: TextFormField(
@@ -152,7 +152,7 @@ class EmployeeLoginScreen extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 34, vertical: 20),
       decoration: BoxDecoration(
-        color: AppTheme.fieldColor,
+        color: AppTheme.borderGray,
         borderRadius: BorderRadius.circular(18),
       ),
       child: Text(
