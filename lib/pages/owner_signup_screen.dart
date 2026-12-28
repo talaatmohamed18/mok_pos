@@ -1,19 +1,17 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mok_pos/core/theme/app_theme.dart';
+
+import '../core/l10n/locale_keys.g.dart';
 
 class SignUpOwnerScreen extends StatelessWidget {
   const SignUpOwnerScreen({super.key});
 
-  static const Color _primaryBlue = Color(0xFF1A73E8);
-  static const Color _labelColor = Color(0xFF263248);
-  static const Color _fieldFill = Color(0xFFF2F2F2);
-  static const Color _hintColor = Color(0xFF8E9299);
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
@@ -31,23 +29,19 @@ class SignUpOwnerScreen extends StatelessWidget {
                       child: SizedBox(
                         width: 40,
                         height: 40,
-                        child: Material(
-                          color: _primaryBlue,
+                        child: InkWell(
                           borderRadius: BorderRadius.circular(10),
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(10),
-                            onTap: () => context.pop(),
-                            child: SvgPicture.asset(
-                              "assets/icons/arrowBackButton.svg",
-                            ),
+                          onTap: () => context.pop(),
+                          child: SvgPicture.asset(
+                            "assets/icons/arrowBackButton.svg",
                           ),
                         ),
                       ),
                     ),
-                    const Text(
-                      'Sign Up',
+                    Text(
+                      LocaleKeys.sign_up.tr(),
                       style: TextStyle(
-                        color: _primaryBlue,
+                        color: AppTheme.primaryColor,
                         fontSize: 22,
                         fontWeight: FontWeight.w700,
                       ),
@@ -58,28 +52,28 @@ class SignUpOwnerScreen extends StatelessWidget {
               const SizedBox(height: 36),
 
               // Email field
-              const _FieldLabel(text: 'Email'),
+              _FieldLabel(text: LocaleKeys.email.tr()),
               const SizedBox(height: 10),
-              const _RoundedField(
-                hintText: 'Email or Phone Number',
+              _RoundedField(
+                hintText: LocaleKeys.email_or_phone_number.tr(),
                 keyboardType: TextInputType.emailAddress,
               ),
               const SizedBox(height: 24),
 
               // Phone Number field
-              const _FieldLabel(text: 'Phone Number'),
+              _FieldLabel(text: LocaleKeys.phone_number.tr()),
               const SizedBox(height: 10),
-              const _RoundedField(
-                hintText: '0821452384425',
+              _RoundedField(
+                hintText: LocaleKeys.hint_phone_number.tr(),
                 keyboardType: TextInputType.phone,
               ),
               const SizedBox(height: 24),
 
               // Password field
-              const _FieldLabel(text: 'Password'),
+              _FieldLabel(text: LocaleKeys.password.tr()),
               const SizedBox(height: 10),
               _RoundedField(
-                hintText: 'At least 8 characters',
+                hintText: LocaleKeys.at_least_8_characters.tr(),
                 obscureText: true,
                 suffixIcon: GestureDetector(
                   onTap: () {},
@@ -98,15 +92,15 @@ class SignUpOwnerScreen extends StatelessWidget {
                 child: ElevatedButton(
                   onPressed: () {},
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: _primaryBlue,
+                    backgroundColor: AppTheme.primaryColor,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(20),
                     ),
                   ),
-                  child: const Text(
-                    'Sign up',
+                  child: Text(
+                    LocaleKeys.sign_up.tr(),
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
                   ),
                 ),
@@ -129,7 +123,7 @@ class _FieldLabel extends StatelessWidget {
     return Text(
       text,
       style: const TextStyle(
-        color: SignUpOwnerScreen._labelColor,
+        color: AppTheme.textColor,
         fontSize: 17,
         fontWeight: FontWeight.w500,
       ),
@@ -159,10 +153,10 @@ class _RoundedField extends StatelessWidget {
         keyboardType: keyboardType,
         decoration: InputDecoration(
           filled: true,
-          fillColor: SignUpOwnerScreen._fieldFill,
+          fillColor: AppTheme.fieldColor,
           hintText: hintText,
           hintStyle: const TextStyle(
-            color: SignUpOwnerScreen._hintColor,
+            color: AppTheme.hintColor,
             fontSize: 15,
             fontWeight: FontWeight.w400,
           ),
@@ -172,10 +166,7 @@ class _RoundedField extends StatelessWidget {
           ),
           suffixIcon: suffixIcon == null
               ? null
-              : Padding(
-                  padding: const EdgeInsets.only(right: 18),
-                  child: suffixIcon,
-                ),
+              : Padding(padding: const EdgeInsets.all(12), child: suffixIcon),
         ),
       ),
     );

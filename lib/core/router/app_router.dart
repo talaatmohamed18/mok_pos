@@ -20,7 +20,7 @@ class AppRouter {
 }
 
 final GoRouter appRouter = GoRouter(
-  initialLocation: AppRouter.home,
+  initialLocation: AppRouter.hello,
   routes: <RouteBase>[
     GoRoute(
       path: AppRouter.hello,

@@ -1,14 +1,13 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mok_pos/core/l10n/locale_keys.g.dart';
 import 'package:mok_pos/core/router/app_router.dart';
+import 'package:mok_pos/core/theme/app_theme.dart';
 
 class LoginRoleScreen extends StatelessWidget {
   const LoginRoleScreen({super.key});
-
-  static const Color _primaryBlue = Color(0xFF156CE2);
-  static const Color _headingSlate = Color(0xFF2B354D);
-  static const Color _bodySlate = Color(0xFF3E4657);
 
   @override
   Widget build(BuildContext context) {
@@ -29,29 +28,21 @@ class LoginRoleScreen extends StatelessWidget {
                     Align(
                       alignment: Alignment.centerLeft,
                       child: SizedBox(
-                        width: 44,
-                        height: 44,
-                        child: Material(
-                          color: _primaryBlue,
-                          borderRadius: BorderRadius.circular(11),
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(11),
-                            onTap: () {
-                              context.pop();
-                            },
-                            child: const Icon(
-                              Icons.chevron_left,
-                              color: Colors.white,
-                              size: 28,
-                            ),
+                        width: 40,
+                        height: 40,
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(10),
+                          onTap: () => context.pop(),
+                          child: SvgPicture.asset(
+                            "assets/icons/arrowBackButton.svg",
                           ),
                         ),
                       ),
                     ),
-                    const Text(
-                      'Log in',
+                    Text(
+                      LocaleKeys.login.tr(),
                       style: TextStyle(
-                        color: _primaryBlue,
+                        color: AppTheme.primaryColor,
                         fontSize: 23,
                         fontWeight: FontWeight.w600,
                       ),
@@ -62,20 +53,20 @@ class LoginRoleScreen extends StatelessWidget {
               const SizedBox(height: 34),
 
               // Welcome heading & subtitle
-              const Text(
-                'Welcome to MokPOS!',
+              Text(
+                LocaleKeys.welcome_to_mokpos.tr(),
                 style: TextStyle(
-                  color: _headingSlate,
+                  color: AppTheme.headingSlate,
                   fontSize: 27,
                   fontWeight: FontWeight.w700,
                   height: 1.2,
                 ),
               ),
               const SizedBox(height: 12),
-              const Text(
-                'Select login as the owner or employee\nfirst to continue.',
+              Text(
+                LocaleKeys.choose_role.tr(),
                 style: TextStyle(
-                  color: _bodySlate,
+                  color: AppTheme.bodySlate,
                   fontSize: 18,
                   fontWeight: FontWeight.w400,
                   height: 1.1,
@@ -89,18 +80,18 @@ class LoginRoleScreen extends StatelessWidget {
 
               // Log in as Owner button
               _RoleLoginButton(
-                label: 'Log in as Owner',
+                label: LocaleKeys.login_as_owner.tr(),
                 leading: SvgPicture.asset("assets/icons/ownerLogo.svg"),
                 onPressed: () => context.push(AppRouter.loginOwner),
               ),
               const SizedBox(height: 10),
 
               // "Or" divider text
-              const Center(
+              Center(
                 child: Text(
-                  'Or',
+                  LocaleKeys.or.tr(),
                   style: TextStyle(
-                    color: _bodySlate,
+                    color: AppTheme.bodySlate,
                     fontSize: 15,
                     fontWeight: FontWeight.w500,
                   ),
@@ -110,7 +101,7 @@ class LoginRoleScreen extends StatelessWidget {
 
               // Log in as Employee button
               _RoleLoginButton(
-                label: 'Log in as Employee',
+                label: LocaleKeys.login_as_employee.tr(),
                 leading: SvgPicture.asset("assets/icons/employeeLogo.svg"),
                 onPressed: () => context.push(AppRouter.loginEmployee),
               ),
@@ -119,21 +110,21 @@ class LoginRoleScreen extends StatelessWidget {
               // Footer: Don't have an account? Sign Up
               Center(
                 child: RichText(
-                  text: const TextSpan(
+                  text: TextSpan(
                     style: TextStyle(
-                      color: _bodySlate,
+                      color: AppTheme.bodySlate,
                       fontSize: 14.5,
                       fontWeight: FontWeight.w400,
                     ),
                     children: [
-                      TextSpan(text: "Don't have an account? "),
+                      TextSpan(text: LocaleKeys.dont_have_an_account.tr()),
                       TextSpan(
-                        text: 'Sign Up',
+                        text: LocaleKeys.sign_up.tr(),
                         style: TextStyle(
-                          color: _primaryBlue,
+                          color: AppTheme.primaryColor,
                           fontWeight: FontWeight.w600,
                           decoration: TextDecoration.underline,
-                          decorationColor: _primaryBlue,
+                          decorationColor: AppTheme.primaryColor,
                         ),
                       ),
                     ],

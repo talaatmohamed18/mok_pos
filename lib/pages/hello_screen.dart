@@ -1,26 +1,14 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:mok_pos/core/l10n/locale_keys.g.dart';
 import 'package:mok_pos/core/router/app_router.dart';
+import 'package:mok_pos/core/theme/app_theme.dart';
 
 class HelloScreen extends StatelessWidget {
-  const HelloScreen({super.key, this.showDesignStatusBar = false});
-
-  /// Enable only for a design preview with the device status bar hidden.
-  final bool showDesignStatusBar;
-
-  static const _blue = Color(0xFF1A72DD);
-  static const _ink = Color(0xFF2A3256);
-  static const _gray = Color(0xFFC4C4C4);
-
-  static const _rubik = TextStyle(
-    fontFamily: 'Rubik',
-    fontWeight: FontWeight.w700,
-    fontVariations: [FontVariation.weight(500)],
-    fontSize: 16,
-    letterSpacing: 0,
-  );
+  const HelloScreen({super.key});
 
   static const _chrome = SystemUiOverlayStyle(
     statusBarColor: Colors.transparent,
@@ -35,7 +23,6 @@ class HelloScreen extends StatelessWidget {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: _chrome,
       child: Scaffold(
-        backgroundColor: Colors.white,
         body: SafeArea(
           top: false,
           bottom: false,
@@ -66,7 +53,7 @@ class HelloScreen extends StatelessWidget {
                         alignment: Alignment.centerLeft,
                         child: Text(
                           'MokPOS.',
-                          style: _rubik.copyWith(fontSize: 24, color: _blue),
+                          style: TextStyle(fontSize: 24, color: Colors.blue),
                         ),
                       ),
                     ),
@@ -89,7 +76,6 @@ class HelloScreen extends StatelessWidget {
                         child: Text(
                           'Easy Management for your Store.',
                           textAlign: TextAlign.center,
-                          style: _rubik.copyWith(color: _ink),
                         ),
                       ),
                     ),
@@ -100,11 +86,11 @@ class HelloScreen extends StatelessWidget {
                         label: 'Page 1 of 3',
                         child: Row(
                           children: [
-                            _indicator(_blue),
+                            _indicator(Colors.blue),
                             const SizedBox(width: 8),
-                            _indicator(_gray),
+                            _indicator(Colors.grey),
                             const SizedBox(width: 8),
-                            _indicator(_gray),
+                            _indicator(Colors.grey),
                           ],
                         ),
                       ),
@@ -115,7 +101,7 @@ class HelloScreen extends StatelessWidget {
                       top: 628,
                       height: 57,
                       child: _ButtonVisual(
-                        label: 'Create new account',
+                        label: LocaleKeys.create_new_account.tr(),
                         onPressed: () => context.push(AppRouter.signupOwner),
                       ),
                     ),
@@ -125,7 +111,7 @@ class HelloScreen extends StatelessWidget {
                       top: 705,
                       height: 57,
                       child: _ButtonVisual(
-                        label: 'Log in',
+                        label: LocaleKeys.login.tr(),
                         outlined: true,
                         onPressed: () => context.push(AppRouter.loginRole),
                       ),
@@ -167,11 +153,13 @@ class _ButtonVisual extends StatelessWidget {
       onTap: onPressed,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: outlined ? Colors.white : HelloScreen._blue,
+          color: outlined
+              ? AppTheme.scaffoldBackgroundColor
+              : AppTheme.primaryColor,
           borderRadius: const BorderRadius.all(Radius.circular(16)),
           border: outlined
               ? Border.all(
-                  color: HelloScreen._blue,
+                  color: AppTheme.primaryColor,
                   width: 0.8,
                   strokeAlign: BorderSide.strokeAlignCenter,
                 )
@@ -181,9 +169,13 @@ class _ButtonVisual extends StatelessWidget {
           child: Text(
             label,
             textAlign: TextAlign.center,
-            style: HelloScreen._rubik.copyWith(
-              color: outlined ? HelloScreen._blue : Colors.white,
+            style: TextStyle(
+              color: outlined
+                  ? AppTheme.primaryColor
+                  : AppTheme.scaffoldBackgroundColor,
               decoration: TextDecoration.none,
+              fontSize: 16,
+              fontWeight: FontWeight.w500,
             ),
           ),
         ),

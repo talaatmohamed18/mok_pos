@@ -1,18 +1,18 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mok_pos/core/router/app_router.dart';
+
+import '../core/l10n/locale_keys.g.dart';
+import '../core/theme/app_theme.dart';
 
 class EmployeeLoginScreen extends StatelessWidget {
   const EmployeeLoginScreen({super.key});
 
-  static const Color primaryColor = Color(0xFF2476D9);
-  static const Color textColor = Color(0xFF293452);
-  static const Color fieldColor = Color(0xFFF1F1F1);
-  static const Color infoColor = Color(0xFFEAF2FC);
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
@@ -28,29 +28,21 @@ class EmployeeLoginScreen extends StatelessWidget {
                       Align(
                         alignment: Alignment.centerLeft,
                         child: SizedBox(
-                          width: 44,
-                          height: 44,
-                          child: Material(
-                            color: primaryColor,
-                            borderRadius: BorderRadius.circular(11),
-                            child: InkWell(
-                              borderRadius: BorderRadius.circular(11),
-                              onTap: () {
-                                context.pop();
-                              },
-                              child: const Icon(
-                                Icons.chevron_left,
-                                color: Colors.white,
-                                size: 28,
-                              ),
+                          width: 40,
+                          height: 40,
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(10),
+                            onTap: () => context.pop(),
+                            child: SvgPicture.asset(
+                              "assets/icons/arrowBackButton.svg",
                             ),
                           ),
                         ),
                       ),
-                      const Text(
-                        'Log in as Employee',
+                      Text(
+                        LocaleKeys.login_as_employee.tr(),
                         style: TextStyle(
-                          color: primaryColor,
+                          color: AppTheme.primaryColor,
                           fontSize: 23,
                           fontWeight: FontWeight.w600,
                         ),
@@ -62,7 +54,7 @@ class EmployeeLoginScreen extends StatelessWidget {
                 const SizedBox(height: 42),
 
                 // Cashier Code
-                _buildLabel('Cashier code'),
+                _buildLabel(LocaleKeys.cashier_code.tr()),
 
                 const SizedBox(height: 10),
 
@@ -71,16 +63,16 @@ class EmployeeLoginScreen extends StatelessWidget {
                 const SizedBox(height: 22),
 
                 // Password
-                _buildLabel('Password'),
+                _buildLabel(LocaleKeys.password.tr()),
 
                 const SizedBox(height: 10),
 
-                _buildTextField(hint: 'At least 8 characters'),
+                _buildTextField(hint: LocaleKeys.at_least_8_characters.tr()),
 
                 const SizedBox(height: 43),
 
                 // Login Button
-                _buildLoginButton(),
+                _buildLoginButton(context),
 
                 const SizedBox(height: 43),
 
@@ -99,7 +91,7 @@ class EmployeeLoginScreen extends StatelessWidget {
     return Text(
       title,
       style: const TextStyle(
-        color: textColor,
+        color: AppTheme.textColor,
         fontSize: 16,
         fontWeight: FontWeight.w400,
       ),
@@ -113,7 +105,7 @@ class EmployeeLoginScreen extends StatelessWidget {
       width: double.infinity,
       alignment: Alignment.centerLeft,
       decoration: BoxDecoration(
-        color: fieldColor,
+        color: AppTheme.fieldColor,
         borderRadius: BorderRadius.circular(18),
       ),
       child: TextFormField(
@@ -132,22 +124,22 @@ class EmployeeLoginScreen extends StatelessWidget {
   }
 
   // Login Button
-  Widget _buildLoginButton() {
+  Widget _buildLoginButton(BuildContext context) {
     return SizedBox(
       width: double.infinity,
       height: 60,
       child: ElevatedButton(
-        onPressed: () {},
+        onPressed: () => context.go(AppRouter.home),
         style: ElevatedButton.styleFrom(
-          backgroundColor: primaryColor,
+          backgroundColor: AppTheme.primaryColor,
           foregroundColor: Colors.white,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18),
           ),
         ),
-        child: const Text(
-          'Login',
+        child: Text(
+          LocaleKeys.login.tr(),
           style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
       ),
@@ -160,15 +152,13 @@ class EmployeeLoginScreen extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 34, vertical: 20),
       decoration: BoxDecoration(
-        color: infoColor,
+        color: AppTheme.fieldColor,
         borderRadius: BorderRadius.circular(18),
       ),
-      child: const Text(
-        'Use the cashier code that can be '
-        'created by the Owner in Manage '
-        'Store -> Cashier Code',
+      child: Text(
+        LocaleKeys.employee_page_hint.tr(),
         style: TextStyle(
-          color: textColor,
+          color: AppTheme.textColor,
           fontSize: 16,
           fontWeight: FontWeight.w400,
           height: 1.25,

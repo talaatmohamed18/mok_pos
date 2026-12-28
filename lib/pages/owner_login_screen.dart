@@ -1,12 +1,13 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mok_pos/core/theme/app_theme.dart';
+
+import '../core/l10n/locale_keys.g.dart';
 
 class OwnerLoginScreen extends StatelessWidget {
   const OwnerLoginScreen({super.key});
-
-  static const Color primaryColor = Color(0xFF2075E8);
-  static const Color textColor = Color(0xFF252F55);
-  static const Color fieldColor = Color(0xFFF1F1F1);
 
   @override
   Widget build(BuildContext context) {
@@ -25,11 +26,11 @@ class OwnerLoginScreen extends StatelessWidget {
                   child: Stack(
                     alignment: Alignment.center,
                     children: [
-                      const Center(
+                      Center(
                         child: Text(
-                          'Log in as Owner',
+                          LocaleKeys.login_as_owner.tr(),
                           style: TextStyle(
-                            color: primaryColor,
+                            color: AppTheme.primaryColor,
                             fontSize: 22,
                             fontWeight: FontWeight.w600,
                           ),
@@ -38,21 +39,13 @@ class OwnerLoginScreen extends StatelessWidget {
                       Align(
                         alignment: Alignment.centerLeft,
                         child: SizedBox(
-                          width: 44,
-                          height: 44,
-                          child: Material(
-                            color: primaryColor,
-                            borderRadius: BorderRadius.circular(11),
-                            child: InkWell(
-                              borderRadius: BorderRadius.circular(11),
-                              onTap: () {
-                                context.pop();
-                              },
-                              child: const Icon(
-                                Icons.chevron_left,
-                                color: Colors.white,
-                                size: 28,
-                              ),
+                          width: 40,
+                          height: 40,
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(10),
+                            onTap: () => context.pop(),
+                            child: SvgPicture.asset(
+                              "assets/icons/arrowBackButton.svg",
                             ),
                           ),
                         ),
@@ -64,16 +57,16 @@ class OwnerLoginScreen extends StatelessWidget {
                 const SizedBox(height: 42),
 
                 // Email or Phone Number
-                _buildLabel('Email or Phone Number'),
+                _buildLabel(LocaleKeys.email_or_phone_number.tr()),
                 const SizedBox(height: 10),
-                _buildTextField(hint: 'Email or Phone Number'),
+                _buildTextField(hint: LocaleKeys.email_or_phone_number.tr()),
 
                 const SizedBox(height: 22),
 
                 // Password
-                _buildLabel('Password'),
+                _buildLabel(LocaleKeys.password.tr()),
                 const SizedBox(height: 10),
-                _buildTextField(hint: 'At least 8 characters'),
+                _buildTextField(hint: LocaleKeys.at_least_8_characters.tr()),
 
                 const SizedBox(height: 22),
 
@@ -81,9 +74,9 @@ class OwnerLoginScreen extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(left: 4),
                   child: Text(
-                    'Send OTP:',
+                    LocaleKeys.send_otp.tr(),
                     style: TextStyle(
-                      color: textColor,
+                      color: AppTheme.textColor,
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                     ),
@@ -99,7 +92,7 @@ class OwnerLoginScreen extends StatelessWidget {
                       flex: 9,
                       child: _buildOtpButton(
                         icon: Icons.email,
-                        title: 'Email',
+                        title: LocaleKeys.email.tr(),
                         isSelected: false,
                       ),
                     ),
@@ -108,7 +101,7 @@ class OwnerLoginScreen extends StatelessWidget {
                       flex: 11,
                       child: _buildOtpButton(
                         icon: Icons.chat_outlined,
-                        title: 'WhatsApp',
+                        title: LocaleKeys.whatsapp.tr(),
                         isSelected: true,
                       ),
                     ),
@@ -122,14 +115,17 @@ class OwnerLoginScreen extends StatelessWidget {
                   children: [
                     Expanded(
                       flex: 8,
-                      child: _buildOtpButton(icon: Icons.sms, title: 'SMS'),
+                      child: _buildOtpButton(
+                        icon: Icons.sms,
+                        title: LocaleKeys.sms.tr(),
+                      ),
                     ),
                     const SizedBox(width: 10),
                     Expanded(
                       flex: 11,
                       child: _buildOtpButton(
                         icon: Icons.phone_in_talk_outlined,
-                        title: 'Missed Call',
+                        title: LocaleKeys.missed_call.tr(),
                       ),
                     ),
                   ],
@@ -143,8 +139,8 @@ class OwnerLoginScreen extends StatelessWidget {
                   height: 61,
                   child: ElevatedButton(
                     onPressed: () {},
-                    child: const Text(
-                      'Login',
+                    child: Text(
+                      LocaleKeys.login.tr(),
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
@@ -158,13 +154,13 @@ class OwnerLoginScreen extends StatelessWidget {
                 // Forgot Password
                 Center(
                   child: Text(
-                    'Forgot Password?',
+                    LocaleKeys.forgot_password.tr(),
                     style: TextStyle(
-                      color: primaryColor,
+                      color: AppTheme.primaryColor,
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       decoration: TextDecoration.underline,
-                      decorationColor: primaryColor,
+                      decorationColor: AppTheme.primaryColor,
                     ),
                   ),
                 ),
@@ -181,7 +177,7 @@ class OwnerLoginScreen extends StatelessWidget {
     return Text(
       title,
       style: const TextStyle(
-        color: textColor,
+        color: AppTheme.textColor,
         fontSize: 16,
         fontWeight: FontWeight.w400,
       ),
@@ -194,7 +190,7 @@ class OwnerLoginScreen extends StatelessWidget {
       height: 59,
       alignment: Alignment.centerLeft,
       decoration: BoxDecoration(
-        color: fieldColor,
+        color: AppTheme.fieldColor,
         borderRadius: BorderRadius.circular(18),
       ),
       child: TextFormField(
@@ -222,12 +218,16 @@ class OwnerLoginScreen extends StatelessWidget {
       height: 39,
       padding: const EdgeInsets.symmetric(horizontal: 13),
       decoration: BoxDecoration(
-        color: isSelected ? primaryColor : fieldColor,
+        color: isSelected ? AppTheme.primaryColor : AppTheme.fieldColor,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         children: [
-          Icon(icon, color: isSelected ? Colors.white : textColor, size: 22),
+          Icon(
+            icon,
+            color: isSelected ? Colors.white : AppTheme.textColor,
+            size: 22,
+          ),
           const SizedBox(width: 14),
           Flexible(
             child: Text(
@@ -235,7 +235,7 @@ class OwnerLoginScreen extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                color: isSelected ? Colors.white : textColor,
+                color: isSelected ? Colors.white : AppTheme.textColor,
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
               ),

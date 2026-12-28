@@ -9,6 +9,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mok_pos/app.dart';
+import 'package:mok_pos/core/router/app_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -22,6 +23,7 @@ void main() {
     await tester.runAsync(() async {
       await tester.pumpWidget(
         EasyLocalization(
+          startLocale: const Locale('ar'),
           supportedLocales: const [Locale('en'), Locale('ar')],
           path: 'assets/translations',
           fallbackLocale: const Locale('en'),
@@ -32,6 +34,15 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(MaterialApp), findsOneWidget);
+    appRouter.go(AppRouter.loginOwner);
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: find.byType(TextFormField).first,
+        matching: find.text('البريد الإلكتروني أو رقم الهاتف'),
+      ),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 }

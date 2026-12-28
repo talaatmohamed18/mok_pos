@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
 
-void main() async {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
   runApp(

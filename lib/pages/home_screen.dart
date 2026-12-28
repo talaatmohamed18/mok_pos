@@ -56,9 +56,9 @@ class HomeAfterLoginScreen extends StatelessWidget {
                     padding: EdgeInsets.zero,
                     constraints: const BoxConstraints(),
                   ),
-                  const Expanded(
+                  Expanded(
                     child: Text(
-                      'Cashier',
+                      LocaleKeys.cashier.tr(),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: _primaryBlue,
@@ -89,9 +89,9 @@ class HomeAfterLoginScreen extends StatelessWidget {
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 18),
                       child: Row(
-                        children: const [
+                        children: [
                           Text(
-                            'All Product',
+                            LocaleKeys.all_product.tr(),
                             style: TextStyle(
                               color: _darkSlate,
                               fontSize: 16,
@@ -169,7 +169,7 @@ class HomeAfterLoginScreen extends StatelessWidget {
                           ),
                           SizedBox(width: 14),
                           Text(
-                            '8 Items ${LocaleKeys.new_order.tr()}',
+                            '8 ${LocaleKeys.items.tr()}',
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 17,
@@ -178,7 +178,7 @@ class HomeAfterLoginScreen extends StatelessWidget {
                           ),
                           Spacer(),
                           Text(
-                            'Total: \$89.00',
+                            '${LocaleKeys.total.tr()}: \$89.00',
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 17,
