@@ -1,7 +1,9 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mok_pos/pages/employee_login_screen.dart';
+import 'package:mok_pos/pages/favourite_tab.dart';
 import 'package:mok_pos/pages/home_screen.dart';
+import 'package:mok_pos/pages/manual_input_tab.dart';
 import 'package:mok_pos/pages/owner_signup_screen.dart';
 
 import '../../pages/hello_screen.dart';
@@ -17,10 +19,12 @@ class AppRouter {
   static const String loginEmployee = '/employeeLoginScreen';
   static const String signupOwner = '/ownerSignupScreen';
   static const String home = '/newOrderScreen';
+  static const String favouriteTab = '/cashierFavouriteTab';
+  static const String manualInputTab = '/cashierManualInputTab';
 }
 
 final GoRouter appRouter = GoRouter(
-  initialLocation: AppRouter.hello,
+  initialLocation: AppRouter.home,
   routes: <RouteBase>[
     GoRoute(
       path: AppRouter.hello,
@@ -47,6 +51,14 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: AppRouter.home,
       builder: (context, state) => const HomeAfterLoginScreen(),
+    ),
+    GoRoute(
+      path: AppRouter.favouriteTab,
+      builder: (context, state) => const CashierFavoritesScreen(),
+    ),
+    GoRoute(
+      path: AppRouter.manualInputTab,
+      builder: (context, state) => const CashierManualInputScreen(),
     ),
   ],
 );

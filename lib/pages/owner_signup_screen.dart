@@ -41,7 +41,7 @@ class SignUpOwnerScreen extends StatelessWidget {
                     Text(
                       LocaleKeys.sign_up.tr(),
                       style: TextStyle(
-                        color: AppTheme.primaryColor,
+                        color: AppTheme.primaryBlue,
                         fontSize: 22,
                         fontWeight: FontWeight.w700,
                       ),
@@ -92,7 +92,7 @@ class SignUpOwnerScreen extends StatelessWidget {
                 child: ElevatedButton(
                   onPressed: () {},
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppTheme.primaryColor,
+                    backgroundColor: AppTheme.primaryBlue,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -156,7 +156,7 @@ class _RoundedField extends StatelessWidget {
           fillColor: AppTheme.borderGray,
           hintText: hintText,
           hintStyle: const TextStyle(
-            color: AppTheme.hintColor,
+            color: AppTheme.mutedGray,
             fontSize: 15,
             fontWeight: FontWeight.w400,
           ),

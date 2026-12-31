@@ -31,20 +31,22 @@ class ProductCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(22),
-            child: AspectRatio(
-              aspectRatio: 1.28,
-              child: Image.network(
-                item.imageUrl,
-                fit: BoxFit.cover,
-                errorBuilder: (_, _, _) => Container(
-                  color: const Color(0xFFE5E7EB),
-                  alignment: Alignment.center,
-                  child: const Icon(
-                    Icons.restaurant,
-                    color: AppTheme.mutedGray,
-                    size: 32,
+          Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(22),
+              child: SizedBox(
+                width: double.infinity,
+                child: Image.network(
+                  item.imageUrl,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => Container(
+                    color: const Color(0xFFE5E7EB),
+                    alignment: Alignment.center,
+                    child: const Icon(
+                      Icons.restaurant,
+                      color: AppTheme.mutedGray,
+                      size: 32,
+                    ),
                   ),
                 ),
               ),
@@ -86,7 +88,7 @@ class ProductCard extends StatelessWidget {
                       Text(
                         "${item.price} EGP",
                         style: TextStyle(
-                          color: AppTheme.primaryColor,
+                          color: AppTheme.primaryBlue,
                           fontSize: 18,
                           fontWeight: FontWeight.w700,
                         ),
@@ -98,7 +100,7 @@ class ProductCard extends StatelessWidget {
                           width: 40,
                           height: 40,
                           decoration: BoxDecoration(
-                            color: AppTheme.primaryColor,
+                            color: AppTheme.primaryBlue,
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: const Icon(
@@ -115,7 +117,7 @@ class ProductCard extends StatelessWidget {
                           width: 40,
                           height: 40,
                           decoration: BoxDecoration(
-                            color: AppTheme.primaryColor,
+                            color: AppTheme.primaryBlue,
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: const Icon(

@@ -7,6 +7,7 @@ void main() {
     const tea = Product(
       id: '1',
       name: 'Tea',
+      categoryId: "",
       price: 2000,
       subtitle: null,
       imageUrl: "",
@@ -23,6 +24,7 @@ void main() {
     const tea = Product(
       id: '1',
       name: 'Tea',
+      categoryId: "",
       price: 2000,
       subtitle: null,
       imageUrl: "",

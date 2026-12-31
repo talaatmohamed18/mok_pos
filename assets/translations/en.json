@@ -26,5 +26,9 @@
   "all_product": "All Product",
   "items": "Items",
   "total": "Total",
-  "egp": "EGP"
+  "egp": "EGP",
+  "special_menu": "Special Menu",
+  "manual_input": "Manual Input",
+  "add": "Add",
+  "input_price": "Input Price"
 }

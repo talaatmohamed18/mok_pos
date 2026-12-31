@@ -30,7 +30,7 @@ class OwnerLoginScreen extends StatelessWidget {
                         child: Text(
                           LocaleKeys.login_as_owner.tr(),
                           style: TextStyle(
-                            color: AppTheme.primaryColor,
+                            color: AppTheme.primaryBlue,
                             fontSize: 22,
                             fontWeight: FontWeight.w600,
                           ),
@@ -156,11 +156,11 @@ class OwnerLoginScreen extends StatelessWidget {
                   child: Text(
                     LocaleKeys.forgot_password.tr(),
                     style: TextStyle(
-                      color: AppTheme.primaryColor,
+                      color: AppTheme.primaryBlue,
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       decoration: TextDecoration.underline,
-                      decorationColor: AppTheme.primaryColor,
+                      decorationColor: AppTheme.primaryBlue,
                     ),
                   ),
                 ),
@@ -218,7 +218,7 @@ class OwnerLoginScreen extends StatelessWidget {
       height: 39,
       padding: const EdgeInsets.symmetric(horizontal: 13),
       decoration: BoxDecoration(
-        color: isSelected ? AppTheme.primaryColor : AppTheme.borderGray,
+        color: isSelected ? AppTheme.primaryBlue : AppTheme.borderGray,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(

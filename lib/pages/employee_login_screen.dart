@@ -42,7 +42,7 @@ class EmployeeLoginScreen extends StatelessWidget {
                       Text(
                         LocaleKeys.login_as_employee.tr(),
                         style: TextStyle(
-                          color: AppTheme.primaryColor,
+                          color: AppTheme.primaryBlue,
                           fontSize: 23,
                           fontWeight: FontWeight.w600,
                         ),
@@ -131,7 +131,7 @@ class EmployeeLoginScreen extends StatelessWidget {
       child: ElevatedButton(
         onPressed: () => context.go(AppRouter.home),
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppTheme.primaryColor,
+          backgroundColor: AppTheme.primaryBlue,
           foregroundColor: Colors.white,
           elevation: 0,
           shape: RoundedRectangleBorder(

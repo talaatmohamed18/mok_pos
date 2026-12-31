@@ -155,11 +155,11 @@ class _ButtonVisual extends StatelessWidget {
         decoration: BoxDecoration(
           color: outlined
               ? AppTheme.scaffoldBackgroundColor
-              : AppTheme.primaryColor,
+              : AppTheme.primaryBlue,
           borderRadius: const BorderRadius.all(Radius.circular(16)),
           border: outlined
               ? Border.all(
-                  color: AppTheme.primaryColor,
+                  color: AppTheme.primaryBlue,
                   width: 0.8,
                   strokeAlign: BorderSide.strokeAlignCenter,
                 )
@@ -171,7 +171,7 @@ class _ButtonVisual extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(
               color: outlined
-                  ? AppTheme.primaryColor
+                  ? AppTheme.primaryBlue
                   : AppTheme.scaffoldBackgroundColor,
               decoration: TextDecoration.none,
               fontSize: 16,

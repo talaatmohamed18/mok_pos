@@ -42,7 +42,7 @@ class LoginRoleScreen extends StatelessWidget {
                     Text(
                       LocaleKeys.login.tr(),
                       style: TextStyle(
-                        color: AppTheme.primaryColor,
+                        color: AppTheme.primaryBlue,
                         fontSize: 23,
                         fontWeight: FontWeight.w600,
                       ),
@@ -121,10 +121,10 @@ class LoginRoleScreen extends StatelessWidget {
                       TextSpan(
                         text: LocaleKeys.sign_up.tr(),
                         style: TextStyle(
-                          color: AppTheme.primaryColor,
+                          color: AppTheme.primaryBlue,
                           fontWeight: FontWeight.w600,
                           decoration: TextDecoration.underline,
-                          decorationColor: AppTheme.primaryColor,
+                          decorationColor: AppTheme.primaryBlue,
                         ),
                       ),
                     ],
